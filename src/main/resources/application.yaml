@@ -1,3 +1,50 @@
 spring:
   application:
     name: space
+  datasource:
+    url: "${DB_URL}"
+    username: "${DB_USERNAME}"
+    password: "${DB_PASSWORD}"
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: "${OAUTH_C_ID}"
+            client-secret: "${OAUTH_C_SECRET}"
+            scope:
+              - email
+              - profile
+        provider:
+          google:
+            authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+            token-uri: https://www.googleapis.com/oauth2/v4/token
+            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+            user-name-attribute: sub
+#mail
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: "${MAIL_EMAIL}"
+    password: "${MAIL_PASSWORD}"
+    properties:
+        mail.smtp.auth: true
+        mail.smtp.starttls.enable: true
+
+#jwt
+jwt:
+  secret: "${JWT_SECRET}"
+  refresh-token-expire-time: "${REFRESH_T_EXPIRATION}"
+  access-token-expire-time: "${ACCESS_T_EXPIRATION}"
+
+app:
+  cors:
+    allowed-origins: "http://localhost:3000"
